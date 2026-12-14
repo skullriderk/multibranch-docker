@@ -1,1 +1,0 @@
-# multibranch-docker
