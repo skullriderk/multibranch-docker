@@ -1,6 +1,9 @@
 pipeline {
     agent any
-
+environment {
+       
+        IMAGE_TAG = "${BUILD_NUMBER}"
+    }
     stages {
         stage('Build') {
             steps {
@@ -16,7 +19,7 @@ pipeline {
             steps {
                 script {
                     withDockerRegistry(credentialsId: 'dockerhub') {
-                        sh 'docker push kruthikreddy25/paytm:bank'
+                        sh 'docker push kruthikreddy25/paytm:${IMAGE_TAG}'
                     }
                 }
             }
@@ -24,7 +27,7 @@ pipeline {
         
         stage ("Deploy") {
             steps {
-                sh 'docker run -itd --name bank-app -p 1111:80 kruthikreddy25/paytm:bank'
+                sh 'docker run -itd --name bank-app -p 1111:80 kruthikreddy25/paytm:${IMAGE_TAG}'
             }
         }
     }
